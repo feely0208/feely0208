@@ -7,7 +7,7 @@
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
             line-height: 1.8;
             color: #333;
             background: #f5f7fa;
@@ -23,8 +23,16 @@
             padding-bottom: 20px;
             margin-bottom: 32px;
         }
-        .header h1 { font-size: 24px; color: #1E3A5F; font-weight: 700; }
-        .meta { font-size: 13px; color: #888; margin-top: 8px; }
+        .header h1 {
+            font-size: 24px;
+            color: #1E3A5F;
+            font-weight: 700;
+        }
+        .meta {
+            font-size: 13px;
+            color: #888;
+            margin-top: 8px;
+        }
         .version-badge {
             display: inline-block;
             background: #1E3A5F;
@@ -34,7 +42,18 @@
             font-size: 12px;
             margin-left: 8px;
         }
-        h2 { font-size: 17px; color: #1E3A5F; margin: 28px 0 12px; padding-left: 12px; border-left: 4px solid #1E3A5F; }
+        h2 {
+            font-size: 17px;
+            color: #1E3A5F;
+            margin: 28px 0 12px;
+            padding-left: 12px;
+            border-left: 4px solid #1E3A5F;
+        }
+        h3 {
+            font-size: 15px;
+            color: #2c5282;
+            margin: 18px 0 8px;
+        }
         p { margin-bottom: 12px; font-size: 14px; }
         ul { padding-left: 20px; margin-bottom: 12px; }
         li { margin-bottom: 6px; font-size: 14px; }
@@ -45,45 +64,120 @@
             border-radius: 0 8px 8px 0;
             margin: 16px 0;
         }
-        .contact-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
-        .contact-table td { padding: 10px 14px; border: 1px solid #e2e8f0; font-size: 14px; }
-        .contact-table td:first-child { background: #f7fafc; font-weight: 600; color: #4a5568; width: 100px; }
-        .footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid #e2e8f0; text-align: center; color: #a0aec0; font-size: 12px; }
+        .contact-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+        .contact-table td {
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+        .contact-table td:first-child {
+            background: #f7fafc;
+            font-weight: 600;
+            color: #4a5568;
+            width: 100px;
+        }
+        .footer {
+            margin-top: 48px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #a0aec0;
+            font-size: 12px;
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="header">
             <h1>隐私政策</h1>
-            <div class="meta">最后更新日期：<strong>2026年8月9日</strong> <span class="version-badge">v1.0.0</span></div>
+            <div class="meta">
+                最后更新日期：<strong>2026年8月9日</strong>
+                <span class="version-badge">v1.0.0</span>
+            </div>
             <div class="meta">生效日期：2026年8月9日</div>
         </div>
+
         <h2>1. 引言</h2>
         <p>感谢您使用法律文书脱敏工具（以下简称"本应用"）。本应用由<span style="color:#1E3A5F;font-weight:600;">张冬宝</span>（以下简称"我们"）开发并运营。本隐私政策旨在向您说明我们如何收集、使用、存储和保护您的信息。</p>
-        <div class="highlight-box"><strong>核心承诺：</strong>所有数据处理均在您的设备本地完成，不会上传至任何服务器，不会收集您的任何个人信息。</div>
+        <div class="highlight-box">
+            <strong>核心承诺：</strong>所有数据处理均在您的设备本地完成，不会上传至任何服务器，不会收集您的任何个人信息。
+        </div>
+
         <h2>2. 信息收集</h2>
         <h3>2.1 我们不收集的信息</h3>
-        <ul><li>不收集任何个人身份信息（姓名、身份证号、手机号等）</li><li>不收集设备信息（设备型号、系统版本、IMEI 等）</li><li>不收集位置信息、通讯录、相册等权限内容</li><li>不收集用户使用习惯、操作日志等行为数据</li></ul>
+        <ul>
+            <li>不收集任何个人身份信息（姓名、身份证号、手机号等）</li>
+            <li>不收集设备信息（设备型号、系统版本、IMEI 等）</li>
+            <li>不收集位置信息、通讯录、相册等权限内容</li>
+            <li>不收集用户使用习惯、操作日志等行为数据</li>
+        </ul>
         <h3>2.2 您主动提供的信息</h3>
-        <ul><li>您选择上传的法律文书文件内容（仅在本地处理，不上传）</li><li>您选择的脱敏配置选项（本地保存，不上传）</li></ul>
+        <ul>
+            <li>您选择上传的法律文书文件内容（仅在本地处理，不上传）</li>
+            <li>您选择的脱敏配置选项（本地保存，不上传）</li>
+        </ul>
+
         <h2>3. 信息的使用</h2>
-        <ul><li><strong>文件处理：</strong>读取您上传的文书文件，提取文本内容</li><li><strong>脱敏处理：</strong>在本地识别并脱敏敏感信息</li><li><strong>结果导出：</strong>将脱敏后的内容保存至您指定的位置</li></ul>
+        <p>所有信息仅在以下场景中使用：</p>
+        <ul>
+            <li><strong>文件处理：</strong>读取您上传的文书文件，提取文本内容</li>
+            <li><strong>脱敏处理：</strong>在本地识别并脱敏敏感信息（姓名、身份证号、手机号、案号等）</li>
+            <li><strong>结果导出：</strong>将脱敏后的内容保存至您指定的位置</li>
+        </ul>
+
         <h2>4. 信息的存储</h2>
-        <div class="highlight-box"><strong>全部本地存储：</strong>所有文件处理结果均保存在您的设备上，不会传输到任何第三方服务器。</div>
-        <ul><li>原始文件：存储在您选择的设备位置</li><li>脱敏结果：由您选择保存位置</li><li>脱敏配置：存储在设备本地</li><li>密钥映射：使用假名化模式时，密钥文件保存在设备安全区域</li></ul>
+        <div class="highlight-box">
+            <strong>全部本地存储：</strong>所有文件处理结果均保存在您的设备上，不会传输到任何第三方服务器。
+        </div>
+        <ul>
+            <li><strong>原始文件：</strong>存储在您选择的设备位置，处理完成后不会保留在我们服务器上</li>
+            <li><strong>脱敏结果：</strong>由您选择保存位置，我们无权访问</li>
+            <li><strong>脱敏配置：</strong>存储在设备本地，供您下次使用</li>
+            <li><strong>密钥映射：</strong>使用假名化模式时，密钥文件保存在设备安全区域</li>
+        </ul>
+
         <h2>5. 信息的共享与披露</h2>
-        <p>我们不会将您的信息共享、转让或披露给任何第三方。</p>
+        <p>我们不会将您的信息共享、转让或披露给任何第三方，除非：</p>
+        <ul>
+            <li>获得您的明确授权</li>
+            <li>根据法律法规或政府要求</li>
+            <li>为保护我们及用户的合法权益</li>
+        </ul>
         <h3>5.1 第三方服务</h3>
-        <p>本应用<strong>不使用</strong>任何第三方分析、广告或服务 SDK。</p>
+        <p>本应用<strong>不使用</strong>任何第三方分析、广告或服务 SDK，包括：</p>
+        <ul>
+            <li>不使用 Google Analytics、友盟等分析工具</li>
+            <li>不使用 Facebook、穿山甲等广告 SDK</li>
+            <li>不使用微信支付、支付宝等支付 SDK</li>
+        </ul>
+
         <h2>6. 信息安全</h2>
-        <ul><li>所有处理在设备本地完成，不经过网络传输</li><li>不使用任何云端服务或远程服务器</li><li>应用退出后，临时处理数据会自动清除</li></ul>
+        <ul>
+            <li>所有处理在设备本地完成，不经过网络传输</li>
+            <li>不使用任何云端服务或远程服务器</li>
+            <li>假名化模式的密钥使用 AES-256-GCM 加密存储</li>
+            <li>应用退出后，临时处理数据会自动清除</li>
+        </ul>
+
         <h2>7. 儿童隐私保护</h2>
-        <p>本应用不面向 14 周岁以下儿童提供服务。</p>
+        <p>本应用不面向 14 周岁以下儿童提供服务。如我们发现 unintentionally 收集了儿童个人信息，将尽快删除。</p>
+
         <h2>8. 隐私政策更新</h2>
-        <p>我们可能会不时更新本隐私政策。更新时，我们会在应用内或通过公示方式通知您。</p>
+        <p>我们可能会不时更新本隐私政策。更新时，我们会在应用内或通过公示方式通知您。建议您定期查看本政策以了解最新信息。</p>
+
         <h2>9. 您的权利</h2>
-        <ul><li>您有权随时删除已处理的文件及脱敏结果</li><li>您有权卸载本应用以清除所有本地数据</li><li>您有权联系我们提出关于隐私的疑问或建议</li></ul>
+        <ul>
+            <li>您有权随时删除已处理的文件及脱敏结果</li>
+            <li>您有权卸载本应用以清除所有本地数据</li>
+            <li>您有权联系我们提出关于隐私的疑问或建议</li>
+        </ul>
+
         <h2>10. 联系我们</h2>
+        <p>如果您对本隐私政策有任何疑问、意见或建议，请通过以下方式联系我们：</p>
         <table class="contact-table">
             <tr><td>开发者</td><td>张冬宝</td></tr>
             <tr><td>邮箱</td><td>feely02088@gmail.com</td></tr>
@@ -91,7 +185,12 @@
             <tr><td>包名</td><td>com.legaltools.desensitization</td></tr>
             <tr><td>版本</td><td>v1.0.0</td></tr>
         </table>
-        <div class="footer">法律文书脱敏工具 &nbsp;|&nbsp; 版本：1.0.0<br>本应用由张冬宝开发 &nbsp;|&nbsp; © 2026 张冬宝. All rights reserved.</div>
+        <p>我们将在收到您的反馈后尽快回复。</p>
+
+        <div class="footer">
+            法律文书脱敏工具 &nbsp;|&nbsp; 版本：1.0.0<br>
+            本应用由张冬宝开发 &nbsp;|&nbsp; © 2026 张冬宝. All rights reserved.
+        </div>
     </div>
 </body>
 </html>
