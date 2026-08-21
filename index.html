@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>feely0208 — 法律科技工具与 Claude Code Skills</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f7fa;
+        }
+        /* ── Hero ── */
+        .hero {
+            background: linear-gradient(135deg, #1E3A5F 0%, #2d5a8e 100%);
+            color: #fff;
+            padding: 64px 24px 56px;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        .hero p {
+            font-size: 16px;
+            opacity: 0.85;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .hero .badge {
+            display: inline-block;
+            margin-top: 20px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            padding: 4px 16px;
+            font-size: 13px;
+        }
+
+        /* ── Container ── */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+
+        /* ── Section ── */
+        .section {
+            margin-bottom: 56px;
+        }
+        .section-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #1E3A5F;
+            margin-bottom: 8px;
+        }
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1E3A5F;
+            margin-bottom: 8px;
+        }
+        .section-desc {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 28px;
+            max-width: 640px;
+        }
+
+        /* ── Legal Grid ── */
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .skill-card {
+            background: #fff;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            padding: 24px;
+            transition: box-shadow 0.2s, transform 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .skill-card:hover {
+            box-shadow: 0 8px 24px rgba(30,58,95,0.12);
+            transform: translateY(-2px);
+            border-color: #1E3A5F;
+        }
+        .skill-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 14px;
+        }
+        .icon-red    { background: #fff0f0; }
+        .icon-orange { background: #fff4e6; }
+        .icon-blue   { background: #f0f7ff; }
+        .icon-green  { background: #f0faf4; }
+        .icon-purple { background: #f5f0ff; }
+        .icon-teal   { background: #e6f7f5; }
+        .skill-card h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 6px;
+        }
+        .skill-card p {
+            font-size: 13px;
+            color: #718096;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        .skill-tag {
+            font-size: 11px;
+            background: #f0f4f8;
+            color: #4a5568;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .skill-tag.active {
+            background: #1E3A5F;
+            color: #fff;
+        }
+
+        /* ── Divider ── */
+        .divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 56px 0;
+        }
+
+        /* ── Install Guide ── */
+        .install-box {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 28px;
+            margin-top: 32px;
+        }
+        .install-box h3 {
+            font-size: 16px;
+            color: #1E3A5F;
+            margin-bottom: 12px;
+        }
+        .install-box pre {
+            background: #1a202c;
+            color: #e2e8f0;
+            border-radius: 8px;
+            padding: 16px 20px;
+            font-size: 13px;
+            overflow-x: auto;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+        .install-box pre code {
+            font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+        }
+        .install-note {
+            font-size: 13px;
+            color: #718096;
+            margin-top: 8px;
+        }
+
+        /* ── CTA ── */
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .btn-primary {
+            background: #1E3A5F;
+            color: #fff;
+        }
+        .btn-primary:hover { background: #2d5a8e; }
+        .btn-secondary {
+            background: #fff;
+            color: #1E3A5F;
+            border: 1px solid #1E3A5F;
+        }
+        .btn-secondary:hover { background: #f0f7ff; }
+
+        /* ── Footer ── */
+        .footer {
+            text-align: center;
+            padding: 32px 24px;
+            color: #a0aec0;
+            font-size: 13px;
+            border-top: 1px solid #e2e8f0;
+        }
+        .footer a { color: #1E3A5F; text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<!-- ─── Hero ─── -->
+<div class="hero">
+    <h1>feely0208</h1>
+    <p>中国法律科技工具 & Claude Code Skills — 为律师和 legal 从业者打造的高效工具集</p>
+    <span class="badge">Legal Tech · Open Source · Free</span>
+</div>
+
+<div class="container">
+
+    <!-- ─── Legal Skills Section ─── -->
+    <div class="section">
+        <div class="section-label">Legal Skills</div>
+        <h2 class="section-title">法律行业 Claude Code 技能集</h2>
+        <p class="section-desc">
+            10 个专业法律技能，覆盖起诉、答辩、合同审阅与起草、证据整理、质证、阅卷等全流程，
+            安装后即可在 Claude Code 中使用。全部免费开源。
+        </p>
+
+        <div class="skill-grid">
+
+            <!-- 1 -->
+            <a class="skill-card" href="#legal-complaint">
+                <div class="skill-icon icon-red">⚖️</div>
+                <h3>起诉状撰写</h3>
+                <p>以中国律师视角，自动生成民事/行政起诉状，输出 Word、PDF、思维导图。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag active">必备</span>
+                    <span class="skill-tag">民事</span>
+                    <span class="skill-tag">行政</span>
+                </div>
+            </a>
+
+            <!-- 2 -->
+            <a class="skill-card" href="#legal-defense">
+                <div class="skill-icon icon-orange">🛡️</div>
+                <h3>答辩状撰写</h3>
+                <p>针对对方起诉状，智能生成答辩状，支持原被告双立场，自动判断诉讼角色。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag active">必备</span>
+                    <span class="skill-tag">应诉</span>
+                    <span class="skill-tag">反诉</span>
+                </div>
+            </a>
+
+            <!-- 3 -->
+            <a class="skill-card" href="#legal-contract-review">
+                <div class="skill-icon icon-blue">🔍</div>
+                <h3>合同审阅</h3>
+                <p>四色标记审阅报告：红色漏洞、橙色风险、蓝色法条、绿色建议，支持 PDF/Word/Excel。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag active">必备</span>
+                    <span class="skill-tag">风险识别</span>
+                    <span class="skill-tag">10类合同</span>
+                </div>
+            </a>
+
+            <!-- 4 -->
+            <a class="skill-card" href="#legal-contract-draft">
+                <div class="skill-icon icon-green">📝</div>
+                <h3>合同草拟</h3>
+                <p>覆盖买卖、借款、租赁、建工、股权转让等 10 大类合同，自动保护用户立场。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag active">必备</span>
+                    <span class="skill-tag">模板库</span>
+                    <span class="skill-tag">立场保护</span>
+                </div>
+            </a>
+
+            <!-- 5 -->
+            <a class="skill-card" href="#legal-evidence-catalog">
+                <div class="skill-icon icon-purple">📋</div>
+                <h3>证据目录</h3>
+                <p>逐份读取证据材料，自动生成规范化法院证据目录，含交互式思维导图。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag active">必备</span>
+                    <span class="skill-tag">多格式</span>
+                    <span class="skill-tag">证据链</span>
+                </div>
+            </a>
+
+            <!-- 6 -->
+            <a class="skill-card" href="#legal-examination">
+                <div class="skill-icon icon-teal">🔎</div>
+                <h3>质证意见</h3>
+                <p>围绕证据"三性"（真实性、合法性、关联性）出具专业质证意见，自动生成报告。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag active">必备</span>
+                    <span class="skill-tag">三性审查</span>
+                    <span class="skill-tag">法条引用</span>
+                </div>
+            </a>
+
+            <!-- 7 -->
+            <a class="skill-card" href="#legal-review-notes">
+                <div class="skill-icon icon-blue">📑</div>
+                <h3>阅卷笔录</h3>
+                <p>全面阅读分析案卷，梳理时间线、争议焦点、证据体系，输出结构化阅卷报告。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">案卷分析</span>
+                    <span class="skill-tag">风险评估</span>
+                </div>
+            </a>
+
+            <!-- 8 -->
+            <a class="skill-card" href="#legal-doc-review">
+                <div class="skill-icon icon-orange">📂</div>
+                <h3>阅卷辅助</h3>
+                <p>系统化辅助律师阅读分析案卷材料，支持交叉验证、证据链核对、法律风险预判。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">首次阅卷</span>
+                    <span class="skill-tag">证据核对</span>
+                </div>
+            </a>
+
+            <!-- 9 -->
+            <a class="skill-card" href="#legal-kb-presentation">
+                <div class="skill-icon icon-purple">🎯</div>
+                <h3>项目演示生成</h3>
+                <p>自动扫描 Legal-KB 知识库，生成科技风中英双语 PPT 及 HTML 演示网页。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">PPT</span>
+                    <span class="skill-tag">演示</span>
+                    <span class="skill-tag">Knowledge Base</span>
+                </div>
+            </a>
+
+            <!-- 10 -->
+            <a class="skill-card" href="#chinese-doc">
+                <div class="skill-icon icon-green">📄</div>
+                <h3>中文文书排版</h3>
+                <p>仿宋 GB2312 标准排版，支持 Word/PDF/TXT 三格式输出，严格遵循公文规范。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">公文排版</span>
+                    <span class="skill-tag">GB2312</span>
+                    <span class="skill-tag">无AI痕迹</span>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- Install Guide -->
+        <div class="install-box">
+            <h3>📦 安装方法</h3>
+            <pre><code># 方式一：一键安装全部技能
+for d in legal-skills/*/; do
+  skill=$(basename "$d")
+  cp -r "$d" ~/.claude/skills/
+done
+
+# 方式二：安装单个技能
+cp -r legal-skills/legal-complaint ~/.claude/skills/
+cp -r legal-skills/legal-contract-review ~/.claude/skills/
+# ... 以此类推
+
+# 安装 Python 依赖（部分脚本需要）
+pip install python-docx pdfplumber pillow reportlab openpyxl xlrd beautifulsoup4</code></pre>
+            <p class="install-note">安装完成后重启 Claude Code 即可生效。每个 skill 在对话中输入对应的触发词即可自动调用。</p>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ─── Products Section ─── -->
+    <div class="section">
+        <div class="section-label">Products</div>
+        <h2 class="section-title">法律科技产品</h2>
+        <p class="section-desc">
+            面向法律行业和律师开发的实用工具，鸿蒙平台已上线，免费下载使用。
+        </p>
+
+        <div class="skill-grid">
+            <div class="skill-card">
+                <div class="skill-icon icon-red">🔒</div>
+                <h3>文书敏感信息脱敏工具</h3>
+                <p>针对法律文书中的姓名、身份证号、手机号、案号等敏感信息进行本地脱敏处理，支持批量处理，保护当事人隐私。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag active">鸿蒙</span>
+                    <span class="skill-tag">免费</span>
+                    <span class="skill-tag">本地处理</span>
+                    <span class="skill-tag">批量</span>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-icon icon-blue">🧠</div>
+                <h3>Legal-KB 法律知识库</h3>
+                <p>基于 Obsidian 构建的法律专业知识库系统，整合法律法规、案例库、动态资讯，支持标签化管理和 AI 辅助检索。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag active">Obsidian</span>
+                    <span class="skill-tag">知识库</span>
+                    <span class="skill-tag">自动化</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- ─── Roadmap Section ─── -->
+    <div class="section">
+        <div class="section-label">Roadmap</div>
+        <h2 class="section-title">正在开发</h2>
+        <p class="section-desc">持续迭代中，即将推出更多法律行业实用工具和 Skill。</p>
+        <div class="skill-grid">
+            <div class="skill-card" style="border-style:dashed; opacity:0.8;">
+                <div class="skill-icon icon-teal">🚀</div>
+                <h3>DeepSeek Harness 法律模块</h3>
+                <p>集成 DeepSeek 大模型的法律专项能力模块，提供更精准的法规检索、类案推荐和法律分析。</p>
+                <div class="skill-tags">
+                    <span class="skill-tag">DeepSeek</span>
+                    <span class="skill-tag">AI 增强</span>
+                    <span class="skill-tag">开发中</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── CTA ─── -->
+    <div class="cta-row">
+        <a class="btn btn-primary" href="legal-skills/">⬇ 下载全部 Skills</a>
+        <a class="btn btn-secondary" href="privacy-policy.html">🔒 隐私政策</a>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p><a href="https://github.com/feely0208">GitHub: feely0208</a> &nbsp;·&nbsp; 张冬宝 &nbsp;·&nbsp; © 2026</p>
+    <p style="margin-top:6px;">专为法律行业打造的 Claude Code 技能集，免费开源，建议律师复核后使用。</p>
+</div>
+
+</body>
+</html>
