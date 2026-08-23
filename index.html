@@ -5,234 +5,547 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>feely0208 — 法律科技工具与 Claude Code Skills</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-            line-height: 1.8;
-            color: #333;
-            background: #f5f7fa;
+        :root {
+            --primary-start: #2E7CFF;
+            --primary-mid: #6C5CE7;
+            --primary-end: #A855F7;
+            --accent-blue: #2E7CFF;
+            --accent-cyan: #00B4D8;
+            --accent-green: #00C98D;
+            --accent-orange: #FF9A3D;
+            --accent-red: #FF5E62;
+            --accent-purple: #8E6CFF;
+            --text-primary: #182431;
+            --text-secondary: #6B7A8C;
+            --bg-page: #F5F7FA;
+            --bg-card: #FFFFFF;
+            --radius: 16px;
+            --radius-sm: 12px;
+            --shadow-card: 0 6px 20px rgba(24,36,49,0.08);
+            --shadow-hover: 0 12px 32px rgba(24,36,49,0.14);
+            --font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
         }
-        /* ── Hero ── */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--font-stack);
+            line-height: 1.8;
+            color: var(--text-primary);
+            background: var(--bg-page);
+            overflow-x: hidden;
+        }
+
+        /* ── Animated Background Orbs ── */
+        .hero-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
         .hero {
-            background: linear-gradient(135deg, #1E3A5F 0%, #2d5a8e 100%);
+            background: linear-gradient(135deg, var(--primary-start) 0%, var(--primary-mid) 50%, var(--primary-end) 100%);
             color: #fff;
-            padding: 64px 24px 56px;
+            padding: 80px 24px 72px;
             text-align: center;
+            position: relative;
+        }
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.35;
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+        .hero-orb-1 {
+            width: 300px; height: 300px;
+            background: #6C5CE7;
+            top: -80px; left: -60px;
+            animation-delay: 0s;
+        }
+        .hero-orb-2 {
+            width: 200px; height: 200px;
+            background: #00B4D8;
+            bottom: -40px; right: 10%;
+            animation-delay: -3s;
+        }
+        .hero-orb-3 {
+            width: 150px; height: 150px;
+            background: #A855F7;
+            top: 30%; right: -30px;
+            animation-delay: -5s;
+        }
+        @keyframes orbFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-20px) scale(1.05); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
         }
         .hero h1 {
-            font-size: 32px;
-            font-weight: 700;
-            margin-bottom: 12px;
-            letter-spacing: 0.5px;
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.15);
         }
         .hero p {
-            font-size: 16px;
-            opacity: 0.85;
-            max-width: 520px;
+            font-size: 17px;
+            opacity: 0.9;
+            max-width: 560px;
             margin: 0 auto;
+            line-height: 1.7;
         }
-        .hero .badge {
-            display: inline-block;
-            margin-top: 20px;
-            background: rgba(255,255,255,0.15);
+        .hero-badges {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 20px;
-            padding: 4px 16px;
+            border-radius: 24px;
+            padding: 5px 16px;
             font-size: 13px;
+            font-weight: 500;
+            color: #fff;
+        }
+        .hero-badge .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: #00C98D;
+            box-shadow: 0 0 6px #00C98D;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* ── Glass Floating Nav ── */
+        .glass-nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.82);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+        }
+        .glass-nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            height: 56px;
+        }
+        .nav-brand {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+        }
+        .nav-links {
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            flex: 1;
+        }
+        .nav-link {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .nav-link:hover {
+            color: var(--accent-blue);
+            background: rgba(46,124,255,0.08);
         }
 
         /* ── Container ── */
         .container {
-            max-width: 900px;
+            max-width: 960px;
             margin: 0 auto;
-            padding: 48px 24px;
+            padding: 56px 24px;
         }
 
         /* ── Section ── */
         .section {
-            margin-bottom: 56px;
+            margin-bottom: 64px;
+            animation: fadeUp 0.6s ease both;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .section-label {
             font-size: 11px;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: #1E3A5F;
+            letter-spacing: 2px;
+            color: var(--accent-blue);
             margin-bottom: 8px;
         }
         .section-title {
-            font-size: 24px;
-            font-weight: 700;
-            color: #1E3A5F;
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
             margin-bottom: 8px;
+            letter-spacing: -0.3px;
         }
         .section-desc {
             font-size: 15px;
-            color: #666;
-            margin-bottom: 28px;
-            max-width: 640px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 600px;
+            line-height: 1.7;
         }
 
-        /* ── Legal Grid ── */
-        .skill-grid {
+        /* ── Card Grid ── */
+        .card-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 16px;
+            gap: 18px;
         }
-        .skill-card {
-            background: #fff;
-            border-radius: 12px;
-            border: 1px solid #e2e8f0;
-            padding: 24px;
-            transition: box-shadow 0.2s, transform 0.2s;
+
+        /* ── Glassmorphism Card ── */
+        .card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            border: 1px solid rgba(0,0,0,0.06);
+            padding: 26px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             text-decoration: none;
             color: inherit;
             display: block;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
         }
-        .skill-card:hover {
-            box-shadow: 0 8px 24px rgba(30,58,95,0.12);
-            transform: translateY(-2px);
-            border-color: #1E3A5F;
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: var(--radius) var(--radius) 0 0;
+            opacity: 0;
+            transition: opacity 0.3s;
         }
-        .skill-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 10px;
+        .card:hover::before { opacity: 1; }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: transparent;
+        }
+        /* Card color accents */
+        .card-accent-red::before    { background: linear-gradient(90deg, var(--accent-red), var(--accent-orange)); }
+        .card-accent-orange::before { background: linear-gradient(90deg, var(--accent-orange), #FFD166); }
+        .card-accent-blue::before   { background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan)); }
+        .card-accent-green::before  { background: linear-gradient(90deg, var(--accent-green), var(--accent-cyan)); }
+        .card-accent-purple::before { background: linear-gradient(90deg, var(--accent-purple), var(--primary-end)); }
+        .card-accent-cyan::before   { background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue)); }
+        .card-accent-teal::before   { background: linear-gradient(90deg, #00B4D8, #00C98D); }
+
+        /* Icon */
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 22px;
+            font-size: 24px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .card-icon::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 17px;
+            opacity: 0.2;
+            filter: blur(6px);
+        }
+        .icon-red    { background: linear-gradient(135deg, #FFE5E7, #FFCDD2); }
+        .icon-red::after    { background: var(--accent-red); }
+        .icon-orange { background: linear-gradient(135deg, #FFF3E0, #FFE0B2); }
+        .icon-orange::after { background: var(--accent-orange); }
+        .icon-blue   { background: linear-gradient(135deg, #E3F2FD, #BBDEFB); }
+        .icon-blue::after   { background: var(--accent-blue); }
+        .icon-green  { background: linear-gradient(135deg, #E8F5E9, #C8E6C9); }
+        .icon-green::after  { background: var(--accent-green); }
+        .icon-purple { background: linear-gradient(135deg, #F3E5F5, #E1BEE7); }
+        .icon-purple::after { background: var(--accent-purple); }
+        .icon-cyan   { background: linear-gradient(135deg, #E0F7FA, #B2EBF2); }
+        .icon-cyan::after   { background: var(--accent-cyan); }
+        .icon-teal   { background: linear-gradient(135deg, #E0F2F1, #B2DFDB); }
+        .icon-teal::after   { background: #00B4D8; }
+
+        .card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        .card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
             margin-bottom: 14px;
         }
-        .icon-red    { background: #fff0f0; }
-        .icon-orange { background: #fff4e6; }
-        .icon-blue   { background: #f0f7ff; }
-        .icon-green  { background: #f0faf4; }
-        .icon-purple { background: #f5f0ff; }
-        .icon-teal   { background: #e6f7f5; }
-        .skill-card h3 {
-            font-size: 15px;
-            font-weight: 600;
-            color: #1a202c;
-            margin-bottom: 6px;
-        }
-        .skill-card p {
-            font-size: 13px;
-            color: #718096;
-            line-height: 1.6;
-            margin-bottom: 12px;
-        }
-        .skill-tags {
+
+        /* ── Tags ── */
+        .tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px;
+            gap: 6px;
         }
-        .skill-tag {
+        .tag {
             font-size: 11px;
-            background: #f0f4f8;
-            color: #4a5568;
-            padding: 2px 8px;
-            border-radius: 4px;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 20px;
+            letter-spacing: 0.3px;
         }
-        .skill-tag.active {
-            background: #1E3A5F;
+        .tag-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-mid));
             color: #fff;
+            box-shadow: 0 2px 8px rgba(46,124,255,0.3);
+        }
+        .tag-success {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0,201,141,0.3);
+        }
+        .tag-warning {
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-red));
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(255,154,61,0.3);
+        }
+        .tag-muted {
+            background: #F0F4F8;
+            color: var(--text-secondary);
+        }
+
+        /* ── Dashed (pending) Card ── */
+        .card-pending {
+            border-style: dashed !important;
+            border-color: rgba(0,0,0,0.12) !important;
+            opacity: 0.75;
+        }
+        .card-pending:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* ── Install Box (Glassmorphism) ── */
+        .install-box {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: var(--radius);
+            padding: 32px;
+            margin-top: 36px;
+            box-shadow: var(--shadow-card);
+        }
+        .install-box h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .install-box pre {
+            background: linear-gradient(135deg, #1a1f36, #1e2a4a);
+            color: #e2e8f0;
+            border-radius: 12px;
+            padding: 20px 24px;
+            font-size: 13px;
+            overflow-x: auto;
+            line-height: 1.8;
+            margin-bottom: 14px;
+            box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
+        }
+        .install-box pre code {
+            font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+        }
+        .install-box pre .comment { color: #6B7A8C; }
+        .install-box pre .cmd { color: #00C98D; }
+        .install-box pre .flag { color: #FF9A3D; }
+        .install-box pre .path { color: #6C5CE7; }
+        .install-note {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 10px;
         }
 
         /* ── Divider ── */
         .divider {
             height: 1px;
-            background: #e2e8f0;
-            margin: 56px 0;
+            background: linear-gradient(90deg, transparent, rgba(46,124,255,0.15), transparent);
+            margin: 64px 0;
         }
 
-        /* ── Install Guide ── */
-        .install-box {
-            background: #fff;
-            border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 28px;
-            margin-top: 32px;
-        }
-        .install-box h3 {
-            font-size: 16px;
-            color: #1E3A5F;
-            margin-bottom: 12px;
-        }
-        .install-box pre {
-            background: #1a202c;
-            color: #e2e8f0;
-            border-radius: 8px;
-            padding: 16px 20px;
-            font-size: 13px;
-            overflow-x: auto;
-            line-height: 1.7;
-            margin-bottom: 12px;
-        }
-        .install-box pre code {
-            font-family: "SF Mono", "Fira Code", "Consolas", monospace;
-        }
-        .install-note {
-            font-size: 13px;
-            color: #718096;
-            margin-top: 8px;
-        }
-
-        /* ── CTA ── */
+        /* ── CTA Buttons ── */
         .cta-row {
             display: flex;
-            gap: 12px;
+            gap: 14px;
             flex-wrap: wrap;
-            margin-top: 32px;
+            margin-top: 40px;
         }
         .btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 12px 24px;
-            border-radius: 8px;
-            font-size: 14px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 15px;
             font-weight: 600;
             text-decoration: none;
-            transition: background 0.2s;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: none;
         }
         .btn-primary {
-            background: #1E3A5F;
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-mid));
             color: #fff;
+            box-shadow: 0 4px 16px rgba(46,124,255,0.35);
         }
-        .btn-primary:hover { background: #2d5a8e; }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(46,124,255,0.45);
+        }
         .btn-secondary {
             background: #fff;
-            color: #1E3A5F;
-            border: 1px solid #1E3A5F;
+            color: var(--accent-blue);
+            border: 1.5px solid rgba(46,124,255,0.3);
         }
-        .btn-secondary:hover { background: #f0f7ff; }
+        .btn-secondary:hover {
+            background: rgba(46,124,255,0.06);
+            border-color: var(--accent-blue);
+        }
+        .btn-download {
+            background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(0,201,141,0.35);
+        }
+        .btn-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,201,141,0.45);
+        }
 
         /* ── Footer ── */
         .footer {
             text-align: center;
-            padding: 32px 24px;
-            color: #a0aec0;
+            padding: 40px 24px;
+            color: var(--text-secondary);
             font-size: 13px;
-            border-top: 1px solid #e2e8f0;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            background: rgba(255,255,255,0.5);
         }
-        .footer a { color: #1E3A5F; text-decoration: none; }
+        .footer a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
         .footer a:hover { text-decoration: underline; }
+
+        /* ── Stats Bar ── */
+        .stats-bar {
+            display: flex;
+            gap: 32px;
+            justify-content: center;
+            margin-top: 36px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-num {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+            margin-top: 2px;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 640px) {
+            .hero { padding: 56px 20px 48px; }
+            .hero h1 { font-size: 28px; }
+            .hero p { font-size: 15px; }
+            .container { padding: 36px 16px; }
+            .card-grid { grid-template-columns: 1fr; }
+            .glass-nav-inner { gap: 12px; }
+            .nav-links { gap: 2px; }
+        }
     </style>
 </head>
 <body>
 
 <!-- ─── Hero ─── -->
-<div class="hero">
-    <h1>feely0208</h1>
-    <p>中国法律科技工具 & Claude Code Skills — 为律师和 legal 从业者打造的高效工具集</p>
-    <span class="badge">Legal Tech · Open Source · Free</span>
+<div class="hero-wrapper">
+    <div class="hero">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+        <div class="hero-content">
+            <h1>feely0208</h1>
+            <p>中国法律科技工具 & Claude Code Skills — 为律师和 legal 从业者打造的高效工具集</p>
+            <div class="hero-badges">
+                <span class="hero-badge"><span class="dot"></span>Legal Tech</span>
+                <span class="hero-badge">🔓 Open Source</span>
+                <span class="hero-badge">🆓 Free Forever</span>
+                <span class="hero-badge">🌐 鸿蒙原生</span>
+            </div>
+            <div class="stats-bar">
+                <div class="stat-item"><div class="stat-num">10</div><div class="stat-label">Legal Skills</div></div>
+                <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">鸿蒙应用</div></div>
+                <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">开源免费</div></div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<!-- ─── Sticky Glass Nav ─── -->
+<nav class="glass-nav">
+    <div class="glass-nav-inner">
+        <span class="nav-brand">⚖️ feely0208</span>
+        <div class="nav-links">
+            <a class="nav-link" href="#skills">Skills</a>
+            <a class="nav-link" href="#products">产品</a>
+            <a class="nav-link" href="#tech">科技</a>
+            <a class="nav-link" href="#roadmap">路线图</a>
+            <a class="nav-link" href="https://github.com/feely0208/feely0208" target="_blank">GitHub</a>
+        </div>
+    </div>
+</nav>
 
 <div class="container">
 
     <!-- ─── Legal Skills Section ─── -->
-    <div class="section">
+    <div class="section" id="skills">
         <div class="section-label">Legal Skills</div>
         <h2 class="section-title">法律行业 Claude Code 技能集</h2>
         <p class="section-desc">
@@ -240,144 +553,142 @@
             安装后即可在 Claude Code 中使用。全部免费开源。
         </p>
 
-        <div class="skill-grid">
-
+        <div class="card-grid">
             <!-- 1 -->
-            <a class="skill-card" href="#legal-complaint">
-                <div class="skill-icon icon-red">⚖️</div>
+            <a class="card card-accent-red" href="#legal-complaint">
+                <div class="card-icon icon-red">⚖️</div>
                 <h3>起诉状撰写</h3>
                 <p>以中国律师视角，自动生成民事/行政起诉状，输出 Word、PDF、思维导图。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag active">必备</span>
-                    <span class="skill-tag">民事</span>
-                    <span class="skill-tag">行政</span>
+                <div class="tags">
+                    <span class="tag tag-primary">必备</span>
+                    <span class="tag tag-muted">民事</span>
+                    <span class="tag tag-muted">行政</span>
                 </div>
             </a>
 
             <!-- 2 -->
-            <a class="skill-card" href="#legal-defense">
-                <div class="skill-icon icon-orange">🛡️</div>
+            <a class="card card-accent-orange" href="#legal-defense">
+                <div class="card-icon icon-orange">🛡️</div>
                 <h3>答辩状撰写</h3>
                 <p>针对对方起诉状，智能生成答辩状，支持原被告双立场，自动判断诉讼角色。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag active">必备</span>
-                    <span class="skill-tag">应诉</span>
-                    <span class="skill-tag">反诉</span>
+                <div class="tags">
+                    <span class="tag tag-primary">必备</span>
+                    <span class="tag tag-muted">应诉</span>
+                    <span class="tag tag-muted">反诉</span>
                 </div>
             </a>
 
             <!-- 3 -->
-            <a class="skill-card" href="#legal-contract-review">
-                <div class="skill-icon icon-blue">🔍</div>
+            <a class="card card-accent-blue" href="#legal-contract-review">
+                <div class="card-icon icon-blue">🔍</div>
                 <h3>合同审阅</h3>
                 <p>四色标记审阅报告：红色漏洞、橙色风险、蓝色法条、绿色建议，支持 PDF/Word/Excel。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag active">必备</span>
-                    <span class="skill-tag">风险识别</span>
-                    <span class="skill-tag">10类合同</span>
+                <div class="tags">
+                    <span class="tag tag-primary">必备</span>
+                    <span class="tag tag-muted">风险识别</span>
+                    <span class="tag tag-muted">10类合同</span>
                 </div>
             </a>
 
             <!-- 4 -->
-            <a class="skill-card" href="#legal-contract-draft">
-                <div class="skill-icon icon-green">📝</div>
+            <a class="card card-accent-green" href="#legal-contract-draft">
+                <div class="card-icon icon-green">📝</div>
                 <h3>合同草拟</h3>
                 <p>覆盖买卖、借款、租赁、建工、股权转让等 10 大类合同，自动保护用户立场。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag active">必备</span>
-                    <span class="skill-tag">模板库</span>
-                    <span class="skill-tag">立场保护</span>
+                <div class="tags">
+                    <span class="tag tag-primary">必备</span>
+                    <span class="tag tag-muted">模板库</span>
+                    <span class="tag tag-muted">立场保护</span>
                 </div>
             </a>
 
             <!-- 5 -->
-            <a class="skill-card" href="#legal-evidence-catalog">
-                <div class="skill-icon icon-purple">📋</div>
+            <a class="card card-accent-purple" href="#legal-evidence-catalog">
+                <div class="card-icon icon-purple">📋</div>
                 <h3>证据目录</h3>
                 <p>逐份读取证据材料，自动生成规范化法院证据目录，含交互式思维导图。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag active">必备</span>
-                    <span class="skill-tag">多格式</span>
-                    <span class="skill-tag">证据链</span>
+                <div class="tags">
+                    <span class="tag tag-primary">必备</span>
+                    <span class="tag tag-muted">多格式</span>
+                    <span class="tag tag-muted">证据链</span>
                 </div>
             </a>
 
             <!-- 6 -->
-            <a class="skill-card" href="#legal-examination">
-                <div class="skill-icon icon-teal">🔎</div>
+            <a class="card card-accent-cyan" href="#legal-examination">
+                <div class="card-icon icon-cyan">🔎</div>
                 <h3>质证意见</h3>
                 <p>围绕证据"三性"（真实性、合法性、关联性）出具专业质证意见，自动生成报告。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag active">必备</span>
-                    <span class="skill-tag">三性审查</span>
-                    <span class="skill-tag">法条引用</span>
+                <div class="tags">
+                    <span class="tag tag-primary">必备</span>
+                    <span class="tag tag-muted">三性审查</span>
+                    <span class="tag tag-muted">法条引用</span>
                 </div>
             </a>
 
             <!-- 7 -->
-            <a class="skill-card" href="#legal-review-notes">
-                <div class="skill-icon icon-blue">📑</div>
+            <a class="card card-accent-blue" href="#legal-review-notes">
+                <div class="card-icon icon-blue">📑</div>
                 <h3>阅卷笔录</h3>
                 <p>全面阅读分析案卷，梳理时间线、争议焦点、证据体系，输出结构化阅卷报告。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag">案卷分析</span>
-                    <span class="skill-tag">风险评估</span>
+                <div class="tags">
+                    <span class="tag tag-muted">案卷分析</span>
+                    <span class="tag tag-muted">风险评估</span>
                 </div>
             </a>
 
             <!-- 8 -->
-            <a class="skill-card" href="#legal-doc-review">
-                <div class="skill-icon icon-orange">📂</div>
+            <a class="card card-accent-orange" href="#legal-doc-review">
+                <div class="card-icon icon-orange">📂</div>
                 <h3>阅卷辅助</h3>
                 <p>系统化辅助律师阅读分析案卷材料，支持交叉验证、证据链核对、法律风险预判。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag">首次阅卷</span>
-                    <span class="skill-tag">证据核对</span>
+                <div class="tags">
+                    <span class="tag tag-muted">首次阅卷</span>
+                    <span class="tag tag-muted">证据核对</span>
                 </div>
             </a>
 
             <!-- 9 -->
-            <a class="skill-card" href="#legal-kb-presentation">
-                <div class="skill-icon icon-purple">🎯</div>
+            <a class="card card-accent-purple" href="#legal-kb-presentation">
+                <div class="card-icon icon-purple">🎯</div>
                 <h3>项目演示生成</h3>
                 <p>自动扫描 Legal-KB 知识库，生成科技风中英双语 PPT 及 HTML 演示网页。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag">PPT</span>
-                    <span class="skill-tag">演示</span>
-                    <span class="skill-tag">Knowledge Base</span>
+                <div class="tags">
+                    <span class="tag tag-muted">PPT</span>
+                    <span class="tag tag-muted">演示</span>
+                    <span class="tag tag-muted">Knowledge Base</span>
                 </div>
             </a>
 
             <!-- 10 -->
-            <a class="skill-card" href="#chinese-doc">
-                <div class="skill-icon icon-green">📄</div>
+            <a class="card card-accent-green" href="#chinese-doc">
+                <div class="card-icon icon-green">📄</div>
                 <h3>中文文书排版</h3>
                 <p>仿宋 GB2312 标准排版，支持 Word/PDF/TXT 三格式输出，严格遵循公文规范。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag">公文排版</span>
-                    <span class="skill-tag">GB2312</span>
-                    <span class="skill-tag">无AI痕迹</span>
+                <div class="tags">
+                    <span class="tag tag-muted">公文排版</span>
+                    <span class="tag tag-muted">GB2312</span>
+                    <span class="tag tag-muted">无AI痕迹</span>
                 </div>
             </a>
-
         </div>
 
         <!-- Install Guide -->
         <div class="install-box">
             <h3>📦 安装方法</h3>
-            <pre><code># 方式一：一键安装全部技能
-for d in legal-skills/*/; do
-  skill=$(basename "$d")
-  cp -r "$d" ~/.claude/skills/
-done
+            <pre><code><span class="comment"># 方式一：一键安装全部技能</span>
+<span class="cmd">for</span> d <span class="flag">in</span> legal-skills/*/; <span class="flag">do</span>
+  skill=<span class="cmd">$(</span><span class="path">basename</span> <span class="flag">$d</span>)
+  <span class="path">cp</span> -r <span class="flag">$d</span> ~/.claude/skills/
+<span class="cmd">done</span>
 
-# 方式二：安装单个技能
-cp -r legal-skills/legal-complaint ~/.claude/skills/
-cp -r legal-skills/legal-contract-review ~/.claude/skills/
-# ... 以此类推
+<span class="comment"># 方式二：安装单个技能</span>
+<span class="path">cp</span> -r legal-skills/legal-complaint ~/.claude/skills/
+<span class="path">cp</span> -r legal-skills/legal-contract-review ~/.claude/skills/
+<span class="comment"># ... 以此类推</span>
 
-# 安装 Python 依赖（部分脚本需要）
-pip install python-docx pdfplumber pillow reportlab openpyxl xlrd beautifulsoup4</code></pre>
+<span class="comment"># 安装 Python 依赖</span>
+<span class="path">pip install</span> python-docx pdfplumber pillow reportlab openpyxl xlrd beautifulsoup4</code></pre>
             <p class="install-note">安装完成后重启 Claude Code 即可生效。每个 skill 在对话中输入对应的触发词即可自动调用。</p>
         </div>
     </div>
@@ -385,34 +696,34 @@ pip install python-docx pdfplumber pillow reportlab openpyxl xlrd beautifulsoup4
     <div class="divider"></div>
 
     <!-- ─── Products Section ─── -->
-    <div class="section">
+    <div class="section" id="products">
         <div class="section-label">Products</div>
         <h2 class="section-title">法律科技产品</h2>
         <p class="section-desc">
             面向法律行业和律师开发的实用工具，免费下载使用。
         </p>
 
-        <div class="skill-grid">
-            <a class="skill-card" href="https://appgallery.huawei.com/app/detail?id=com.legaltools.desensitization&channelId=SHARE&source=appshare" target="_blank" rel="noopener">
-                <div class="skill-icon icon-red">🔒</div>
+        <div class="card-grid">
+            <a class="card card-accent-red" href="https://appgallery.huawei.com/app/detail?id=com.legaltools.desensitization&channelId=SHARE&source=appshare" target="_blank" rel="noopener">
+                <div class="card-icon icon-red">🔒</div>
                 <h3>文书敏感信息脱敏工具</h3>
                 <p>针对法律文书中的姓名、身份证号、手机号、案号等敏感信息进行本地脱敏处理，支持批量处理，保护当事人隐私。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag active">鸿蒙</span>
-                    <span class="skill-tag active">已上架</span>
-                    <span class="skill-tag">免费</span>
-                    <span class="skill-tag">本地处理</span>
+                <div class="tags">
+                    <span class="tag tag-success">鸿蒙已上架</span>
+                    <span class="tag tag-primary">免费</span>
+                    <span class="tag tag-muted">本地处理</span>
+                    <span class="tag tag-muted">批量</span>
                 </div>
             </a>
 
-            <div class="skill-card" style="border-style:dashed; opacity:0.7;">
-                <div class="skill-icon icon-blue">🧠</div>
+            <div class="card card-pending card-accent-blue">
+                <div class="card-icon icon-blue">🧠</div>
                 <h3>Legal-KB 法律知识库</h3>
                 <p>基于 Obsidian 构建的法律专业知识库系统，整合法律法规、案例库、动态资讯，支持标签化管理和 AI 辅助检索。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag">Obsidian</span>
-                    <span class="skill-tag">知识库</span>
-                    <span class="skill-tag">开发中</span>
+                <div class="tags">
+                    <span class="tag tag-muted">Obsidian</span>
+                    <span class="tag tag-muted">知识库</span>
+                    <span class="tag tag-warning">开发中</span>
                 </div>
             </div>
         </div>
@@ -421,23 +732,23 @@ pip install python-docx pdfplumber pillow reportlab openpyxl xlrd beautifulsoup4
     <div class="divider"></div>
 
     <!-- ─── Tech Products Section ─── -->
-    <div class="section">
+    <div class="section" id="tech">
         <div class="section-label">Tech Products</div>
         <h2 class="section-title">辅助科技产品</h2>
         <p class="section-desc">
             面向普通用户和家庭的实用科技工具，鸿蒙平台开发中。
         </p>
 
-        <div class="skill-grid">
-            <div class="skill-card" style="border-style:dashed; opacity:0.7;">
-                <div class="skill-icon icon-purple">📺</div>
+        <div class="card-grid">
+            <div class="card card-pending card-accent-purple">
+                <div class="card-icon icon-purple">📺</div>
                 <h3>智投 · 鸿蒙投屏工具</h3>
                 <p>100% 自研的鸿蒙原生投屏应用，图文 / 音乐 / 视频一键投到电视，华为智慧屏系统级低延迟镜像。零广告、零会员、零数据上传。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag">鸿蒙</span>
-                    <span class="skill-tag">投屏</span>
-                    <span class="skill-tag">备案中</span>
-                    <span class="skill-tag">DLNA</span>
+                <div class="tags">
+                    <span class="tag tag-muted">鸿蒙</span>
+                    <span class="tag tag-muted">投屏</span>
+                    <span class="tag tag-warning">备案中</span>
+                    <span class="tag tag-muted">DLNA</span>
                 </div>
             </div>
         </div>
@@ -446,19 +757,19 @@ pip install python-docx pdfplumber pillow reportlab openpyxl xlrd beautifulsoup4
     <div class="divider"></div>
 
     <!-- ─── Roadmap Section ─── -->
-    <div class="section">
+    <div class="section" id="roadmap">
         <div class="section-label">Roadmap</div>
         <h2 class="section-title">正在开发</h2>
         <p class="section-desc">持续迭代中，即将推出更多法律行业实用工具和 Skill。</p>
-        <div class="skill-grid">
-            <div class="skill-card" style="border-style:dashed; opacity:0.8;">
-                <div class="skill-icon icon-teal">🚀</div>
+        <div class="card-grid">
+            <div class="card card-pending card-accent-teal">
+                <div class="card-icon icon-teal">🚀</div>
                 <h3>DeepSeek Harness 法律模块</h3>
                 <p>集成 DeepSeek 大模型的法律专项能力模块，提供更精准的法规检索、类案推荐和法律分析。</p>
-                <div class="skill-tags">
-                    <span class="skill-tag">DeepSeek</span>
-                    <span class="skill-tag">AI 增强</span>
-                    <span class="skill-tag">开发中</span>
+                <div class="tags">
+                    <span class="tag tag-muted">DeepSeek</span>
+                    <span class="tag tag-muted">AI 增强</span>
+                    <span class="tag tag-warning">开发中</span>
                 </div>
             </div>
         </div>
@@ -467,6 +778,7 @@ pip install python-docx pdfplumber pillow reportlab openpyxl xlrd beautifulsoup4
     <!-- ─── CTA ─── -->
     <div class="cta-row">
         <a class="btn btn-primary" href="legal-skills/">⬇ 下载全部 Skills</a>
+        <a class="btn btn-download" href="https://appgallery.huawei.com/app/detail?id=com.legaltools.desensitization&channelId=SHARE&source=appshare" target="_blank" rel="noopener">📱 下载脱敏工具</a>
         <a class="btn btn-secondary" href="privacy-policy.html">🔒 隐私政策</a>
     </div>
 
