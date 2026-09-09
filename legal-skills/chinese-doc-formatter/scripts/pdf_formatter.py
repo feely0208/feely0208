@@ -98,7 +98,12 @@ def register_fonts():
         for key in ('title', 'h1', 'h2', 'h3', 'h4'):
             FONTS[key] = 'SongSCBold' if ok.get('SongSCBold') else 'SongSC'
     if not ok.get('SongSC'):
-        raise RuntimeError('系统缺少宋体字体，无法生成 PDF')
+        # 极简环境（连系统宋体都没有）→ 用 reportlab 内置 CID 字体兜底，
+        # 无需任何外部字体文件，保证跨平台仍可出 PDF
+        from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+        pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
+        for key in FONTS:
+            FONTS[key] = "STSong-Light"
 
 
 def make_style(font_name, font_size, alignment=TA_LEFT, leading=None,

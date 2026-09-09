@@ -48,29 +48,39 @@ def convert_python(docx_path, pdf_path):
         from reportlab.pdfbase import pdfmetrics
         from reportlab.pdfbase.ttfonts import TTFont
 
-        # 注册中文字体
-        font_registered = False
-        for font_path in [
+        # 注册中文字体：优先本机系统字体；全部失败则用 reportlab 内置 CID 字体兜底
+        # （跨平台，无需任何外部字体文件，确保 macOS/Linux 上也能出 PDF）
+        font_name = None
+        system_fonts = [
+            # Windows
             "C:/Windows/Fonts/simsun.ttc",
             "C:/Windows/Fonts/msyh.ttc",
             "C:/Windows/Fonts/simhei.ttf",
-        ]:
+            # macOS
+            "/System/Library/Fonts/Supplemental/Songti.ttc",
+            "/System/Library/Fonts/STHeiti Medium.ttc",
+            "/System/Library/Fonts/STHeiti Light.ttc",
+            "/System/Library/Fonts/Hiragino Sans GB.ttc",
+            "/Library/Fonts/Arial Unicode.ttf",
+        ]
+        for font_path in system_fonts:
             if os.path.exists(font_path):
                 try:
                     pdfmetrics.registerFont(TTFont("ChineseFont", font_path))
-                    font_registered = True
+                    font_name = "ChineseFont"
                     break
                 except Exception:
                     continue
-
-        if not font_registered:
-            return False
+        if font_name is None:
+            from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+            pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
+            font_name = "STSong-Light"
 
         doc = Document(docx_path)
 
         style = ParagraphStyle(
             'ChineseStyle',
-            fontName='ChineseFont',
+            fontName=font_name,
             fontSize=11,
             leading=18,
             spaceAfter=8,
@@ -86,7 +96,7 @@ def convert_python(docx_path, pdf_path):
             alignment = TA_CENTER if para.alignment == 1 else TA_LEFT
             pstyle = ParagraphStyle(
                 f'Style_{hash(text)}',
-                fontName='ChineseFont',
+                fontName=font_name,
                 fontSize=11,
                 leading=18,
                 spaceAfter=6,
