@@ -6,13 +6,6 @@
 
 > 把 AI 做成专业工作者随手可用的工具 —— 本地运行、数据自己拿、不替你做判断。
 
-<p align="center">
-  <a href="https://deepwhale.org.cn"><img src="https://img.shields.io/badge/官网-deepwhale.org.cn-2fd3e8?style=for-the-badge&labelColor=0b1a2c"></a>
-  <a href="https://deepwhale.org.cn/plugins.html"><img src="https://img.shields.io/badge/DSH%20插件-159-2fd3e8?style=for-the-badge&labelColor=0b1a2c"></a>
-  <a href="https://deepwhale.org.cn/skills.html"><img src="https://img.shields.io/badge/法律技能-29-2fd3e8?style=for-the-badge&labelColor=0b1a2c"></a>
-  <a href="https://github.com/feely0208/deepwhale-public"><img src="https://img.shields.io/badge/开源-MIT-2fd3e8?style=for-the-badge&labelColor=0b1a2c"></a>
-</p>
-
 ## 产品矩阵
 
 <p align="center">
