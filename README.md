@@ -6,7 +6,7 @@
 
 > 把 AI 做成专业工作者随手可用的工具 —— 本地运行、数据自己拿、不替你做判断。
 
-温州深鲸智能科技有限公司 · [官网](https://deepwhale.org.cn) · [产品](https://deepwhale.org.cn/products.html) · [下载](https://deepwhale.org.cn/download.html)
+[官网](https://deepwhale.org.cn) · [产品](https://deepwhale.org.cn/products.html) · [下载](https://deepwhale.org.cn/download.html) · [插件市场](https://deepwhale.org.cn/plugins.html)
 
 ## 在做的事
 
