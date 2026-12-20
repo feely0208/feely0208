@@ -1,26 +1,37 @@
 # 深鲸 · DeepWhale
 
 <p align="center">
-  <img src="https://www.deepwhale.org.cn/assets/docs/profile/hero.png" width="100%" alt="深鲸 DeepWhale">
+  <img src="https://www.deepwhale.org.cn/assets/docs/profile/v2/hero.png" width="100%" alt="深鲸 DeepWhale">
 </p>
 
 > 把 AI 做成专业工作者随手可用的工具 —— 本地运行、数据自己拿、不替你做判断。
 
-[官网](https://deepwhale.org.cn) · [产品](https://deepwhale.org.cn/products.html) · [下载](https://deepwhale.org.cn/download.html) · [插件市场](https://deepwhale.org.cn/plugins.html)
+<p align="center">
+  <a href="https://deepwhale.org.cn"><img src="https://img.shields.io/badge/官网-deepwhale.org.cn-2fd3e8?style=for-the-badge&labelColor=0b1a2c"></a>
+  <a href="https://deepwhale.org.cn/plugins.html"><img src="https://img.shields.io/badge/DSH%20插件-159-2fd3e8?style=for-the-badge&labelColor=0b1a2c"></a>
+  <a href="https://deepwhale.org.cn/skills.html"><img src="https://img.shields.io/badge/法律技能-29-2fd3e8?style=for-the-badge&labelColor=0b1a2c"></a>
+  <a href="https://github.com/feely0208/deepwhale-public"><img src="https://img.shields.io/badge/开源-MIT-2fd3e8?style=for-the-badge&labelColor=0b1a2c"></a>
+</p>
 
-## 在做的事
+## 产品矩阵
 
 <p align="center">
-  <a href="https://deepwhale.org.cn/products.html"><img src="https://www.deepwhale.org.cn/assets/docs/profile/card0.png" width="49%" alt="深鲸桌面"></a>
-  <a href="https://deepwhale.org.cn/download.html"><img src="https://www.deepwhale.org.cn/assets/docs/profile/card1.png" width="49%" alt="深鲸 Mobile"></a>
+  <a href="https://deepwhale.org.cn/products.html"><img src="https://www.deepwhale.org.cn/assets/docs/profile/v2/card0.png" width="49%" alt="深鲸桌面"></a>
+  <a href="https://deepwhale.org.cn/download.html"><img src="https://www.deepwhale.org.cn/assets/docs/profile/v2/card1.png" width="49%" alt="深鲸 Mobile"></a>
 </p>
 <p align="center">
-  <a href="https://deepwhale.org.cn/products.html"><img src="https://www.deepwhale.org.cn/assets/docs/profile/card2.png" width="49%" alt="深鲸律师端"></a>
-  <a href="https://deepwhale.org.cn/skills.html"><img src="https://www.deepwhale.org.cn/assets/docs/profile/card3.png" width="49%" alt="法律技能集"></a>
+  <a href="https://deepwhale.org.cn/products.html"><img src="https://www.deepwhale.org.cn/assets/docs/profile/v2/card2.png" width="49%" alt="深鲸律师端"></a>
+  <a href="https://deepwhale.org.cn/skills.html"><img src="https://www.deepwhale.org.cn/assets/docs/profile/v2/card3.png" width="49%" alt="法律技能集"></a>
 </p>
 <p align="center">
-  <a href="https://deepwhale.org.cn/plugins.html"><img src="https://www.deepwhale.org.cn/assets/docs/profile/card4.png" width="49%" alt="DSH 插件"></a>
-  <a href="https://deepwhale.org.cn/mcp.html"><img src="https://www.deepwhale.org.cn/assets/docs/profile/card5.png" width="49%" alt="插件 MCP"></a>
+  <a href="https://deepwhale.org.cn/plugins.html"><img src="https://www.deepwhale.org.cn/assets/docs/profile/v2/card4.png" width="49%" alt="DSH 插件"></a>
+  <a href="https://deepwhale.org.cn/mcp.html"><img src="https://www.deepwhale.org.cn/assets/docs/profile/v2/card5.png" width="49%" alt="插件 MCP"></a>
+</p>
+
+## 为什么是深鲸
+
+<p align="center">
+  <img src="https://www.deepwhale.org.cn/assets/docs/profile/v2/principles.png" width="100%" alt="本地运行 · 数据自己拿 · 开源可审计">
 </p>
 
 ## 快速入口
